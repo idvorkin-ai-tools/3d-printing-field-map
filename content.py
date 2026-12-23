@@ -8,6 +8,7 @@ S = f"{W}/software/bambu-studio"
 AMS_IS = "the box that holds up to four spools and feeds them to the printer"
 
 SRC = {
+    "swaptime": ("https://stdvectorbool.github.io/3dprintln/p/ams-waste", "3dprintln: what a color swap costs, on a Bambu A1"),
     "intro": (f"{W}/p2s/manual/p2s-intro", "Bambu wiki: P2S introduction"),
     "faq": (f"{W}/p2s/manual/p2s-faq", "Bambu wiki: P2S questions and answers"),
     "box": (f"{W}/p2s/manual/acc-in-the-box", "Bambu wiki: what comes in the P2S box"),
@@ -289,6 +290,7 @@ PAGES = [
   <<swaps>>
   <p>A layer with four colors needs [[three swaps|waste]], and so does the next one, all the way up.</p>
   <<wastebars>>
+  <p><b>Swaps take time too: roughly 1 to 1.5 minutes each,</b> even with the AMS. So that cube’s 153 swaps add about three hours of changing colors. Treat it as a rough figure, since we found no official number for the P2S. It comes from [[one careful test|swaptime]] of Bambu Studio’s own time estimates, on a smaller Bambu printer.</p>
   <h2 id="less">Waste less, best first</h2>
   {ol("<b>Lay it flat.</b> Bambu laid one tall thin 35 g part on its side and saved [[almost 180 g of plastic and 11 hours|waste]].",
       "<b>Print several at once.</b> Each swap serves the whole plate, so six copies waste [[about the same as one|waste]].",
