@@ -387,7 +387,7 @@ PAGES = [
         ("80 mm tall", "<b>2 hours 48 minutes, about 40 g</b>, supports included"),
         ("100 mm tall", "8 hours 11 minutes and 64 g, because we sliced that one with finer 0.12 mm layers"))}
   <h2 id="print">5. Print it</h2>
-  <div class="photo-gap"><b>Video to come</b><span>Larry being printed, then a photo of him on the plate with his supports still on</span></div>
+  <div class="photo-gap"><b>Photo to come</b><span>Larry on the plate, with his supports still on</span></div>
   <p>He’s red because red was the spool on the printer. One color also means [[no swaps|@several-colors#swaps]].</p>
   <h2 id="off">6. Take the supports off</h2>
   <div class="photo-gap"><b>Photo to come</b><span>Half the supports off, then Larry finished, beside something for size</span></div>
@@ -407,7 +407,7 @@ PAGES = [
     <figure><img src="img/igor-back-after.webp" width="520" height="520" loading="lazy" alt="Igor’s finished model from behind, with knitting where the strap was"><figcaption>After: just knitting</figcaption></figure>
   </div>
   <p>He printed with exactly the settings above, also 80 mm tall: <b>2 hours 5 minutes, about 31 g</b>. Same settings, different shape, and Larry needs 43 minutes more.</p>
-  <div class="photo-gap"><b>Video to come</b><span>Igor being printed, then both raccoons side by side</span></div>
+  <div class="photo-gap"><b>Photo to come</b><span>Both raccoons, printed, side by side</span></div>
   <h2 id="scripts">The scripts</h2>
   <p>Claude wrote them for these figures. They’re [[free to look through|recipe]], but they aren’t a finished product: expect to set the numbers for your own figure by hand, and to need about 3 GB of free memory.</p>
   {ul("[[inspect_figure.py|inspect]] draws the shape from every side, and slices through it.",
