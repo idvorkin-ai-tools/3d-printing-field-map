@@ -406,7 +406,7 @@ PAGES = [
     <figure><img src="img/igor-back-before.webp" width="520" height="520" loading="lazy" alt="Igor’s raw shape from behind, with a strap around the back of the head"><figcaption>Before: an invented strap</figcaption></figure>
     <figure><img src="img/igor-back-after.webp" width="520" height="520" loading="lazy" alt="Igor’s finished model from behind, with knitting where the strap was"><figcaption>After: just knitting</figcaption></figure>
   </div>
-  <p>At 100 mm with 0.12 mm layers, Bambu Studio said 6 hours 4 minutes and 50 g. He’s lighter and quicker than Larry, who has a claw to hold up.</p>
+  <p>He printed with exactly the settings above, also 80 mm tall: <b>2 hours 5 minutes, about 31 g</b>. Same settings, different shape, and Larry needs 43 minutes more.</p>
   <div class="photo-gap"><b>Video to come</b><span>Igor being printed, then both raccoons side by side</span></div>
   <h2 id="scripts">The scripts</h2>
   <p>Claude wrote them for these figures. They’re [[free to look through|recipe]], but they aren’t a finished product: expect to set the numbers for your own figure by hand, and to need about 3 GB of free memory.</p>
