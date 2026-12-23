@@ -1,0 +1,28 @@
+# Igor's raccoon: thick glasses that nearly touched the face, and an invented strap round the back of the head.
+source = "igor36.glb"
+name = "igor-raccoon-2027"
+ground = [3.8, 5.2]
+render = [-112, 62]
+keep = [
+  [[-50, -50, -1], [50, 50, 4.4]],  # base
+  [[-26, -33, 3], [26, -25, 19]],   # numbers
+]
+
+[strap]
+z = [67, 76.5]
+centre_y = 2
+fade = [83, 90]
+
+[[tubes]]  # temple
+points = [[-25.7, -15.3, 74.8], [-26.0, -9, 74.9], [-26.7, -2, 74.7]]
+radius = 0.85
+
+[[tubes]]  # temple
+points = [[25.7, -15.3, 74.8], [26.0, -9, 74.9], [26.7, -2, 74.7]]
+radius = 0.85
+
+[[gaps]]  # rims to face; stops below the brows, where the gap only partly closes
+axis = "y"
+low = [-27, -16.5, 61]
+high = [27, -10, 80]
+max = 1.2

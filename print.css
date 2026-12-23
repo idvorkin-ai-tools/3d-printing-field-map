@@ -138,3 +138,14 @@ svg.mini{display:block;width:100%;height:auto}
 .seamdot{fill:#6b3f12}
 .picker+.note{margin-top:14px}
 .sets+p{margin-top:16px}.fix{margin:14px 0 16px}
+
+/* three pictures in a row: how one figure was made */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.trio figure{margin:0}
+.trio img{display:block;width:100%;height:auto;border-radius:12px}
+.trio figcaption{margin-top:6px;font-size:14px;line-height:1.35;color:var(--ink-mid);text-align:center}
+.trio.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shot{margin:14px 0 18px}
+.shot img{display:block;width:100%;height:auto;border-radius:12px}
+.shot figcaption{margin-top:6px;font-size:14px;color:var(--ink-mid)}
+.photo-gap{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:170px;margin:14px 0 18px;padding:16px;border:2px dashed var(--line);border-radius:14px;color:var(--ink-dim);text-align:center}

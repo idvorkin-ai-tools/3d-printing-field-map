@@ -1,0 +1,42 @@
+# Larry with the claw: round rope glasses that floated off the face, thin waistcoat, beard and moustache.
+source = "claw36.glb"
+name = "larry-claw-2027"
+ground = [3.3, 4.75]
+render = [-72, 100]
+keep = [
+  [[-50, -50, -1], [50, 50, 4]],    # base
+  [[-26, -36, 3], [19, -27, 19]],   # numbers
+]
+
+[rims]
+lenses = [[-16.1, 72.5, 7.4], [8.3, 73, 7.4]]
+
+[[tubes]]  # temple
+points = [[-26.9, -20.0, 73.8], [-29.1, -13.5, 73.5], [-31.3, -7, 73.3]]
+radius = 0.95
+
+[[tubes]]  # temple
+points = [[16.8, -13.7, 73.9], [18.7, -8, 73.8], [19.7, -2, 73.6]]
+radius = 0.95
+
+[[tubes]]  # bridge
+points = [[-8.6, -17.9, 74.6], [-6.6, -17.7, 75.5], [-3.9, -17.4, 75.9], [-1.4, -17.0, 75.5], [0.7, -16.6, 74.6]]
+radius = 1.05
+
+[[gaps]]  # waistcoat hem and lapels
+axis = "y"
+low = [-20.5, -20, 20]
+high = [16, -7, 52]
+max = 2.8
+
+[[gaps]]  # beard
+axis = "y"
+low = [-17, -26.5, 45]
+high = [9, -13, 60]
+max = 2.2
+
+[[gaps]]  # moustache
+axis = "y"
+low = [-20, -26.5, 57]
+high = [11, -16, 66.5]
+max = 2.2

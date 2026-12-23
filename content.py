@@ -8,6 +8,13 @@ S = f"{W}/software/bambu-studio"
 AMS_IS = "the box that holds up to four spools and feeds them to the printer"
 
 SRC = {
+    "recipe": ("https://github.com/idvorkin-ai-tools/3d-printing-field-map/tree/main/recipe", "This site’s repo: the figure scripts"),
+    "script": ("https://github.com/idvorkin-ai-tools/3d-printing-field-map/blob/main/recipe/make_solid.py", "This site’s repo: make_solid.py"),
+    "larrytoml": ("https://github.com/idvorkin-ai-tools/3d-printing-field-map/blob/main/recipe/examples/larry-claw.toml", "This site’s repo: Larry’s settings"),
+    "inspect": ("https://github.com/idvorkin-ai-tools/3d-printing-field-map/blob/main/recipe/inspect_figure.py", "This site’s repo: inspect_figure.py"),
+    "verify": ("https://github.com/idvorkin-ai-tools/3d-printing-field-map/blob/main/recipe/verify_print.py", "This site’s repo: verify_print.py"),
+    "swaptime": ("https://stdvectorbool.github.io/3dprintln/p/ams-waste", "3dprintln: what a color swap costs, on a Bambu A1"),
+    "hunyuan": ("https://replicate.com/tencent/hunyuan-3d-3.6", "Replicate: Hunyuan 3D 3.6"),
     "intro": (f"{W}/p2s/manual/p2s-intro", "Bambu wiki: P2S introduction"),
     "faq": (f"{W}/p2s/manual/p2s-faq", "Bambu wiki: P2S questions and answers"),
     "box": (f"{W}/p2s/manual/acc-in-the-box", "Bambu wiki: what comes in the P2S box"),
@@ -289,6 +296,7 @@ PAGES = [
   <<swaps>>
   <p>A layer with four colors needs [[three swaps|waste]], and so does the next one, all the way up.</p>
   <<wastebars>>
+  <p><b>Swaps take time too: roughly 1 to 1.5 minutes each,</b> even with the AMS. So that cube’s 153 swaps add about three hours of changing colors. Treat it as a rough figure, since we found no official number for the P2S. It comes from [[one careful test|swaptime]] of Bambu Studio’s own time estimates, on a smaller Bambu printer.</p>
   <h2 id="less">Waste less, best first</h2>
   {ol("<b>Lay it flat.</b> Bambu laid one tall thin 35 g part on its side and saved [[almost 180 g of plastic and 11 hours|waste]].",
       "<b>Print several at once.</b> Each swap serves the whole plate, so six copies waste [[about the same as one|waste]].",
@@ -312,7 +320,7 @@ PAGES = [
         "card": "Describe it, start from a picture, or measure and draw. And which file to ask for.",
         "one": "Start from a picture for a figure. Measure and draw, or describe it with exact sizes, for anything that must fit. Check whether somebody has already made it first.",
         "body": f'''  <h2 id="which">Which way?</h2>
-  {sets(("A figure or animal", "[[From a picture|@make-a-model#picture]]. Good shapes, no exact sizes."),
+  {sets(("A figure or animal", "[[From a picture|@make-a-model#picture]]. Good shapes, no exact sizes. [[How we made Larry|@real-life]] shows every step."),
         ("A simple useful part", "[[Describe it|@make-a-model#describe]] with real measurements."),
         ("A part that must fit", "[[Measure and draw|@make-a-model#draw]]."),
         ("A name or a sign", "Bambu Studio has a [[3D text tool|text]]. Nothing else needed."),
@@ -332,6 +340,7 @@ PAGES = [
       "Zoom in on the feet in the preview. Ours have hovered half a millimeter above the base.",
       "Anything thinner than about 1.2 mm can snap while you take the support off.")}
   <p>Only upload pictures you have the right to use, and think twice before uploading a photo of a person.</p>
+  <p>We did all of this for real: [[how we made Larry|@real-life]], step by step, with the scripts.</p>
   <h2 id="draw">Measure and draw</h2>
   <p>Get <b>calipers</b>, the sliding ruler that measures to a tenth of a millimeter. Measure three times, in different places. Then draw it in a CAD program, which is drawing software that works with exact sizes.</p>
   {sets(("Tinkercad", "Free, in the browser. You stack and subtract simple blocks. The easiest start."),
@@ -344,6 +353,66 @@ PAGES = [
         ("3MF", "The shape, plus [[colors and print settings|c-begin]] if the maker saved them. Best for printing."),
         ("STEP", "The real [[curves and sizes|stepfile]]. Best if you want to change the part."))}
   <p>STEP doesn’t print better. Bambu Studio [[turns it into triangles too|stepfile]]. A 3MF may carry somebody else’s settings for another printer, so check the preset before you slice.</p>''',
+    },
+    {
+        "slug": "real-life", "title": "In real life: two raccoons", "eye": "IN REAL LIFE",
+        "card": "Two real figures, from a drawing to the plate. Every step, with pictures, costs and the scripts.",
+        "one": "Each drawing became a printable figure for about 30 cents plus plastic. The AI did most of the work, and the part that matters is fixing the shape before you print.",
+        "body": f'''  <p>Larry is Igor’s AI helper, drawn as a raccoon. The other raccoon is Igor. An AI did the drawings, the shapes and the repairs, and Igor approved the pictures. Here’s Larry step by step, then [[what was different for Igor|@real-life#igor]].</p>
+  <h2 id="draw">1. Redraw him as a print</h2>
+  <div class="trio two-up">
+    <figure><img src="img/larry-1-character.webp" width="520" height="520" alt="Larry in color: a raccoon with round wire glasses, a gray beard, a tweed waistcoat and one red lobster claw"><figcaption>The drawing we had</figcaption></figure>
+    <figure><img src="img/larry-2-drawing.webp" width="520" height="520" alt="Larry redrawn as an all-white knitted figurine on a flat base with 2027 on it, one paw on his hip"><figcaption>Redrawn to be printed</figcaption></figure>
+  </div>
+  <p>We gave an AI picture model the color drawing and this request. Each try cost about a cent.</p>
+  <div class="fix"><p class="sym">The request</p><p>“Product photo of a 3D-printed figurine in one single color matte white PLA plastic, pure white background, slight front three-quarter view, whole figure in frame. Hand-knitted wool sculpted in relief with neat chunky stitches. Everything chunky and touching, no thin or floating parts. Stands on a low flat rounded base plate, with chunky block numbers reading exactly 2027.”</p></div>
+  <p>Then we changed one thing at a time. The thing in his hand went, and the paw moved to his hip, where it touches.</p>
+  <h2 id="shape">2. Turn the picture into a shape</h2>
+  <figure class="shot"><img src="img/larry-raw.webp" width="900" height="594" loading="lazy" alt="Six gray views of the raw 3D shape: front, side, back and from below"><figcaption>The raw shape from six sides. The back is the model’s guess.</figcaption></figure>
+  <p>[[Hunyuan 3D 3.6|hunyuan]], run on Replicate, took about three minutes and 30 cents. We asked for the shape only, with no colors. We also tried Rodin, which lost most of the knitting and came back in 69 loose pieces.</p>
+  <h2 id="solid">3. Make it solid</h2>
+  <p>The raw shape looks finished and isn’t. The glasses floated off his face, the beard and moustache had gaps behind them, and his feet hovered half a millimeter above the base.</p>
+  <div class="trio two-up">
+    <figure><img src="img/larry-glasses-before.webp" width="540" height="540" loading="lazy" alt="Close-up from the side: a thin rope-like glasses rim standing away from the face"><figcaption>Before: a thin hoop off the face</figcaption></figure>
+    <figure><img src="img/larry-glasses-after.webp" width="540" height="540" loading="lazy" alt="The same close-up: the rim is thicker, and a wall joins its lower half to the cheek"><figcaption>After: thicker, and joined below</figcaption></figure>
+  </div>
+  <p>[[make_solid.py|script]] fixed that in about six minutes. It thickens the glasses, fills the gaps, joins the feet and the numbers to the base, and saves one solid body. The [[settings for Larry|larrytoml]] are a short list of where the trouble was.</p>
+  <h2 id="slice">4. Slice it</h2>
+  <div class="photo-gap"><b>Picture to come</b><span>Larry in Bambu Studio’s preview, with his supports</span></div>
+  <p>In Bambu Studio we changed only two things from the preset: supports on, and infill at 10%.</p>
+  {sets(("Printer", "P2S, 0.4 mm nozzle, textured plate"),
+        ("Preset", "0.20mm Standard, with Bambu PLA Basic"),
+        ("Walls, infill", "2 walls, 10% grid"),
+        ("Supports", "Tree, automatic, allowed to stand on the figure"),
+        ("80 mm tall", "<b>2 hours 48 minutes, about 40 g</b>, supports included"),
+        ("100 mm tall", "8 hours 11 minutes and 64 g, because we sliced that one with finer 0.12 mm layers"))}
+  <h2 id="print">5. Print it</h2>
+  <div class="photo-gap"><b>Video to come</b><span>Larry being printed, then a photo of him on the plate with his supports still on</span></div>
+  <p>He’s red because red was the spool on the printer. One color also means [[no swaps|@several-colors#swaps]].</p>
+  <h2 id="off">6. Take the supports off</h2>
+  <div class="photo-gap"><b>Photo to come</b><span>Half the supports off, then Larry finished, beside something for size</span></div>
+  <p>Go gently at the mustache tips and at the ear beside the claw.</p>
+  <h2 id="igor">The other raccoon: Igor</h2>
+  <div class="trio">
+    <figure><img src="img/igor-1-character.webp" width="520" height="520" loading="lazy" alt="Igor in color: a raccoon with big rainbow glasses and a green shirt, typing on a laptop"><figcaption>The drawing we had</figcaption></figure>
+    <figure><img src="img/igor-2-drawing.webp" width="520" height="520" loading="lazy" alt="Igor redrawn as an all-white knitted figurine, paws on hips, on a base with 2027 on it"><figcaption>Redrawn to be printed</figcaption></figure>
+    <figure><img src="img/igor-3-model.webp" width="520" height="520" loading="lazy" alt="The finished 3D model of Igor, seen from the front and slightly to one side"><figcaption>The 3D model</figcaption></figure>
+  </div>
+  <p>Same steps, same scripts. Three things were different:</p>
+  {ul("<b>Give the AI the character.</b> Without the drawing to copy, the raccoon came out chubby. With it, and with “big head, small slim body” in the request, he looked like himself.",
+      "<b>Ask for thick glasses.</b> We asked for heavy rims lying flat on his face, so they needed far less repair than Larry’s thin ones.",
+      "<b>Check the back.</b> The 3D model had never seen it, so it invented a strap around his head. The script removed it and knitted over the mark.")}
+  <div class="trio two-up">
+    <figure><img src="img/igor-back-before.webp" width="520" height="520" loading="lazy" alt="Igor’s raw shape from behind, with a strap around the back of the head"><figcaption>Before: an invented strap</figcaption></figure>
+    <figure><img src="img/igor-back-after.webp" width="520" height="520" loading="lazy" alt="Igor’s finished model from behind, with knitting where the strap was"><figcaption>After: just knitting</figcaption></figure>
+  </div>
+  <p>At 100 mm with 0.12 mm layers, Bambu Studio said 6 hours 4 minutes and 50 g. He’s lighter and quicker than Larry, who has a claw to hold up.</p>
+  <div class="photo-gap"><b>Video to come</b><span>Igor being printed, then both raccoons side by side</span></div>
+  <h2 id="scripts">The scripts</h2>
+  <p>Claude wrote them for these figures. They’re [[free to look through|recipe]], but they aren’t a finished product: expect to set the numbers for your own figure by hand, and to need about 3 GB of free memory.</p>
+  {ul("[[inspect_figure.py|inspect]] draws the shape from every side, and slices through it.",
+      "[[make_solid.py|script]] does the repairs.",
+      "[[verify_print.py|verify]] checks the finished file and estimates the plastic.")}''',
     },
     {
         "slug": "finishing", "title": "Gluing, sanding, painting, fitting", "eye": "FINISHING",
@@ -470,7 +539,7 @@ PICKS = [
     ("first", "Print something today", "file-to-print", "From a file to a finished print", "Ten steps, and the one look at the preview that saves many failed prints."),
     ("fix", "Fix a bad print", "when-it-goes-wrong", "When it goes wrong", "Eleven drawings. Find yours, and try the first cause first."),
     ("stick", "Make it stick, or get it off", "first-layer", "First layer", "Wash the plate with dish soap. Wait until it’s cool. That’s most of it."),
-    ("figure", "Print a figure", "make-a-model", "Making your own model", "Start from a picture, ask for chunky parts, and give it a solid base."),
+    ("figure", "Print a figure", "real-life", "In real life: two raccoons", "Start from a picture, ask for chunky parts, and give it a solid base."),
     ("strong", "Make it stronger", "strong-fast-pretty", "Strong, fast or pretty", "Add walls, not infill. And print it lying down."),
     ("turn", "Decide which way up", "which-way-up", "Which way up, and supports", "Biggest flat face down. Then see what still hangs in the air."),
     ("color", "Use several colors", "several-colors", "Several colors, and the waste", "Count the swaps, not the colors."),
