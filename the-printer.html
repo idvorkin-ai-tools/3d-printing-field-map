@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The P2S, part by part · 3D Printing, Explained</title>
+<meta name="description" content="The printer melts a plastic string and draws your model with it, one thin layer on top of another. Everything else in the box is there to feed that string, keep it stuck down, or keep it cool." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+<link rel="stylesheet" href="print.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>3D PRINTING</div>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/">&larr; Front Door</a>
+  <a class="back" href="index.html#pages">All pages</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box wb mono">THE PRINTER</span><span class="mono">1 of 10</span></div>
+  <h1>The P2S, part by part</h1>
+  <p class="one" id="one">The printer melts a plastic string and draws your model with it, one thin layer on top of another. Everything else in the box is there to feed that string, keep it stuck down, or keep it cool.</p>
+  <p class="jump"><a href="the-printer.html#front">Front</a> · <a href="the-printer.html#back">Back</a> · <a href="the-printer.html#toolhead">Toolhead</a> · <a href="the-printer.html#numbers">Numbers</a> · <a href="the-printer.html#words">Words</a></p>
+  <h2 id="front">The front</h2>
+  <figure class="fig wide"><div class="media"><svg class="dg" viewBox="0 0 360 416" role="img" aria-label="The printer from the front. The AMS with four spools sits on top. Inside, the toolhead slides on a rail above a model. The model stands on a build plate, which lies on the heatbed. A fan unit is on the right wall.">
+<text class="t-ink" x="14" y="20" font-size="14" text-anchor="start">Front, with the door open</text>
+<rect class="box" x="92" y="32" width="176" height="62" rx="10"/>
+<circle class="spoolc" cx="118" cy="63" r="16"/><circle class="spoolc" cx="160" cy="63" r="16"/><circle class="spoolc" cx="200" cy="63" r="16"/><circle class="spoolc" cx="242" cy="63" r="16"/>
+<circle class="hole" cx="118" cy="63" r="6"/><circle class="hole" cx="160" cy="63" r="6"/><circle class="hole" cx="200" cy="63" r="6"/><circle class="hole" cx="242" cy="63" r="6"/>
+<rect class="box" x="78" y="98" width="204" height="196" rx="8"/><rect class="hole" x="92" y="112" width="176" height="168" rx="5"/>
+<path class="ln" d="M92 146 H268"/><rect class="box-off" x="160" y="128" width="36" height="38" rx="5"/><path class="ah-off" d="M172 166 h12 l-6 10 z"/>
+<path class="lay0" d="M164 224 q14 -34 28 0 z"/>
+<rect class="box-def" x="110" y="224" width="140" height="7" rx="2"/><rect class="scale" x="104" y="231" width="152" height="9" rx="2"/>
+<path class="ln dash" d="M116 240 V280 M244 240 V280"/>
+<circle class="numb" cx="66" cy="63" r="10"/><text class="t-num" x="66" y="67.5" font-size="13" text-anchor="middle">1</text><path class="ln" d="M76 63 H92"/>
+<circle class="numb" cx="66" cy="146" r="10"/><text class="t-num" x="66" y="150.5" font-size="13" text-anchor="middle">2</text><path class="ln" d="M76 146 H160"/>
+<circle class="numb" cx="66" cy="212" r="10"/><text class="t-num" x="66" y="216.5" font-size="13" text-anchor="middle">3</text><path class="ln" d="M76 212 L110 226"/>
+<circle class="numb" cx="66" cy="258" r="10"/><text class="t-num" x="66" y="262.5" font-size="13" text-anchor="middle">4</text><path class="ln" d="M76 258 L104 238"/>
+<circle class="numb" cx="294" cy="200" r="10"/><text class="t-num" x="294" y="204.5" font-size="13" text-anchor="middle">5</text><path class="ln" d="M284 200 H268"/>
+<text class="t-mid" x="14" y="324" font-size="13" text-anchor="start">1  AMS: feeds the spools</text><text class="t-mid" x="14" y="344" font-size="13" text-anchor="start">2  Toolhead: melts and places plastic</text><text class="t-mid" x="14" y="364" font-size="13" text-anchor="start">3  Build plate: lifts out, flexes</text>
+<text class="t-mid" x="14" y="384" font-size="13" text-anchor="start">4  Heatbed: warms the plate, moves down</text><text class="t-mid" x="14" y="404" font-size="13" text-anchor="start">5  Side fan unit: cool air in, or warm air round</text>
+</svg></div><figcaption>A simple sketch, not to scale. The bed moves down as the print grows.</figcaption></figure>
+  <p><b>AMS</b> stands for <a href="https://us.store.bambulab.com/products/ams-2-pro" target="_blank" rel="noopener">Automatic Material System</a>. It’s the box that holds up to four spools and feeds them to the printer. The AMS 2 Pro, which comes with the P2S Combo, can also <a href="https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide" target="_blank" rel="noopener">dry them, up to 65&nbsp;°C</a>.</p>
+  <p>The <b>side fan unit</b> has two jobs. For cool-running plastics like PLA it <a href="https://wiki.bambulab.com/en/p2s/manual/p2s-intro" target="_blank" rel="noopener">pulls in room air</a>. For hot ones like ABS it shuts the flap and sends the warm air round through a carbon filter. The P2S <a href="https://wiki.bambulab.com/en/p2s/manual/p2s-faq" target="_blank" rel="noopener">has no heater for the air inside</a>; the warm bed does that work.</p>
+  <h2 id="back">The back</h2>
+  <figure class="fig wide"><div class="media"><svg class="dg" viewBox="0 0 360 284" role="img" aria-label="The printer from behind. A buffer box takes the filament tube. A chute drops small blobs of waste into a bin. A spool holder hangs on the side.">
+<text class="t-ink" x="14" y="20" font-size="14" text-anchor="start">The back</text>
+<rect class="box" x="60" y="34" width="150" height="190" rx="8"/>
+<rect class="box-def" x="76" y="50" width="54" height="26" rx="4"/><path class="ln-off" d="M103 50 C103 30 150 26 160 34"/>
+<rect class="box-off" x="164" y="150" width="34" height="42" rx="4"/>
+<path class="lay0" d="M176 204 q8 -8 14 2 q8 6 -2 12 q-12 6 -16 -4 z"/><path class="lay1" d="M184 226 q10 -8 16 3 q2 10 -10 9 q-12 -2 -6 -12 z"/>
+<path class="ln" d="M160 246 h50 v26 h-50 z"/>
+<circle class="spoolc" cx="38" cy="104" r="22"/><circle class="hole" cx="38" cy="104" r="8"/>
+<path class="ln" d="M130 63 H222"/><text class="t-def" x="226" y="60" font-size="13" text-anchor="start">Buffer: takes up</text><text class="t-def" x="226" y="76" font-size="13" text-anchor="start">slack, feels snags</text>
+<path class="ln" d="M198 171 H222"/><text class="t-off" x="226" y="168" font-size="13" text-anchor="start">Chute: waste</text><text class="t-off" x="226" y="184" font-size="13" text-anchor="start">drops out here</text>
+<path class="ln" d="M210 260 H222"/><text class="t-mid" x="226" y="264" font-size="13" text-anchor="start">Your bin</text>
+<text class="t-mid" x="8" y="146" font-size="13" text-anchor="start">Spool</text><text class="t-mid" x="8" y="162" font-size="13" text-anchor="start">holder</text>
+</svg></div><figcaption>Put a bin under the chute, and never cover the chute itself. Positions are approximate.</figcaption></figure>
+  <p>The <b>spool holder</b> takes one spool at a time, for rolls the AMS can’t feed: very soft, very brittle, or too big.</p>
+  <h2 id="toolhead">Inside the toolhead</h2>
+  <figure class="fig wide"><div class="media"><svg class="dg" viewBox="0 0 360 256" role="img" aria-label="Inside the toolhead, top to bottom: filament goes between two gears, past a cutter, through a cold part with fins, into a heater wrapped in a silicone sock, and out of the nozzle as a line on the layer below.">
+<path class="fil" d="M130 6 V206"/>
+<circle class="box-off" cx="112" cy="52" r="14"/><circle class="box-off" cx="148" cy="52" r="14"/>
+<path class="ln-crit" d="M92 92 H168"/><path class="ah-crit" d="M92 86 l16 6 l-16 6 z"/>
+<g class="ln"><path d="M104 118 h52 M104 126 h52 M104 134 h52 M104 142 h52"/></g>
+<rect class="box-crit" x="100" y="158" width="60" height="34" rx="4"/>
+<path class="sock" d="M94 172 h72 v26 l-22 12 h-28 l-22 -12 z"/>
+<path class="brass" d="M118 206 h24 l-8 16 h-8 z"/>
+<path class="lay0" d="M40 224 h92 v8 h-92 z"/><path class="lay1" d="M40 233 h180 v8 h-180 z"/><rect x="28" y="243" width="208" height="4" rx="2" class="scale"/>
+<path class="ln" d="M164 52 H196"/><text class="t-off" x="200" y="48" font-size="13" text-anchor="start">Extruder gears</text><text class="t-mid" x="200" y="64" font-size="13" text-anchor="start">grip and push</text>
+<path class="ln" d="M170 92 H196"/><text class="t-crit" x="200" y="96" font-size="13" text-anchor="start">Cutter snips it</text>
+<path class="ln" d="M158 130 H196"/><text class="t-mid" x="200" y="134" font-size="13" text-anchor="start">Cold part, with a fan</text>
+<path class="ln" d="M162 168 H196"/><text class="t-crit" x="200" y="172" font-size="13" text-anchor="start">Heater: up to 300 °C</text>
+<path class="ln" d="M166 196 H196"/><text class="t-mid" x="200" y="200" font-size="13" text-anchor="start">Silicone sock</text>
+<path class="ln" d="M138 214 L196 222"/><text class="t-ink" x="200" y="226" font-size="13" text-anchor="start">Nozzle: 0.4 mm hole</text>
+</svg></div><figcaption>Everything between the spool and the plate. Most feeding problems live in this picture.</figcaption></figure>
+  <p>The <b>silicone sock</b> <a href="https://wiki.bambulab.com/en/p2s/manual/p2s-intro" target="_blank" rel="noopener">keeps heat in and plastic off</a>. If it’s missing, the printer asks you to put it back. The <b>nozzle</b> clips out, so you can swap sizes. After a swap, tell the printer the new size on its screen.</p>
+  <h2 id="numbers">Numbers worth knowing</h2>
+  <dl class="sets"><div class="set"><dt>Biggest print</dt><dd><a href="https://wiki.bambulab.com/en/p2s/manual/p2s-intro" target="_blank" rel="noopener">256 × 256 × 256 mm</a>, about ten inches each way.</dd></div><div class="set"><dt>Hottest</dt><dd>Nozzle <a href="https://wiki.bambulab.com/en/p2s/manual/p2s-intro" target="_blank" rel="noopener">300 °C, plate 110 °C</a>.</dd></div><div class="set"><dt>Power</dt><dd>About <a href="https://wiki.bambulab.com/en/p2s/manual/p2s-faq" target="_blank" rel="noopener">200 watts</a> once a PLA print is under way. It peaks at 1,000 watts or more while it heats up.</dd></div><div class="set"><dt>USB stick</dt><dd><a href="https://wiki.bambulab.com/en/p2s/manual/p2s-faq" target="_blank" rel="noopener">Not in the box</a>. Prints start without one, but time-lapse videos and print history need it.</dd></div><div class="set"><dt>Most colors</dt><dd><a href="https://wiki.bambulab.com/en/p2s/manual/p2s-faq" target="_blank" rel="noopener">20</a>, with four AMS 2 Pros and four one-spool AMS HTs. One AMS gives you four.</dd></div></dl>
+  <h2 id="words">The words</h2>
+  <dl class="sets"><div class="set"><dt>AMS</dt><dd>Automatic Material System: the box that holds up to four spools and feeds them to the printer.</dd></div><div class="set"><dt>Bed, heatbed</dt><dd>The heated table. It holds the plate with magnets.</dd></div><div class="set"><dt>Bridge</dt><dd>A line printed across a gap, held at both ends. <a href="which-way-up.html#overhangs">More</a></dd></div><div class="set"><dt>Brim</dt><dd>A flat skirt one layer thick that helps a small base stick. <a href="first-layer.html#brim">More</a></dd></div><div class="set"><dt>Build plate</dt><dd>The bendy steel sheet you print on and take out.</dd></div><div class="set"><dt>Extruder</dt><dd>The gears that push filament into the hot part.</dd></div><div class="set"><dt>Filament</dt><dd>The plastic string on the spool. <a href="https://idvorkin-ai-tools.github.io/filament-field-map/index.html#picker">Which one to use</a></dd></div><div class="set"><dt>Flushing, purging</dt><dd>Pushing out the old color before the new one starts. <a href="several-colors.html">More</a></dd></div><div class="set"><dt>G-code</dt><dd>The list of moves the slicer writes for the printer. You never need to read it.</dd></div><div class="set"><dt>Hotend</dt><dd>The heated end that melts the plastic. The nozzle is its tip.</dd></div><div class="set"><dt>Infill</dt><dd>The light filling inside a print. <a href="strong-fast-pretty.html">More</a></dd></div><div class="set"><dt>Layer height</dt><dd>How thick each layer is. 0.2 mm is normal.</dd></div><div class="set"><dt>Overhang</dt><dd>A part that leans out over nothing.</dd></div><div class="set"><dt>PEI</dt><dd>The coating on the plate that plastic sticks to when hot and lets go of when cool. Short for polyetherimide.</dd></div><div class="set"><dt>Prime tower</dt><dd>A small block printed beside your model to settle each new color.</dd></div><div class="set"><dt>Seam</dt><dd>The faint line where each layer starts and ends.</dd></div><div class="set"><dt>Slicer</dt><dd>The program that cuts a model into layers. Bambu’s is Bambu Studio.</dd></div><div class="set"><dt>Stringing</dt><dd>Fine hairs between parts of a print. <a href="when-it-goes-wrong.html#strings">Fix it</a></dd></div><div class="set"><dt>Support</dt><dd>Scaffolding you snap off afterwards. <a href="which-way-up.html#support">More</a></dd></div><div class="set"><dt>Walls</dt><dd>The solid skin around a print. Also called perimeters.</dd></div><div class="set"><dt>Warping</dt><dd>Corners lifting as the plastic cools and shrinks. <a href="when-it-goes-wrong.html#loose">Fix it</a></dd></div></dl>
+  <details class="srcs" id="sources"><summary>Sources (4), checked 23 December 2026</summary><ul><li><a href="https://us.store.bambulab.com/products/ams-2-pro" target="_blank" rel="noopener">Bambu store: AMS 2 Pro</a></li><li><a href="https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide" target="_blank" rel="noopener">Bambu wiki: AMS 2 Pro introduction</a></li><li><a href="https://wiki.bambulab.com/en/p2s/manual/p2s-intro" target="_blank" rel="noopener">Bambu wiki: P2S introduction</a></li><li><a href="https://wiki.bambulab.com/en/p2s/manual/p2s-faq" target="_blank" rel="noopener">Bambu wiki: P2S questions and answers</a></li></ul></details>
+  <p class="nextup">Next: <a href="file-to-print.html">From a file to a finished print</a> · <a href="index.html#picker">What do you want to do?</a></p>
+</main>
+<footer>
+  An independent guide to 3D printing at home on a Bambu Lab P2S. Not affiliated with Bambu Lab, and there are no affiliate links. Facts, settings and links checked 23 December 2026. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

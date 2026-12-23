@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Which way up, and supports · 3D Printing, Explained</title>
+<meta name="description" content="Put the biggest flat face on the plate, keep steep undersides to a minimum, and lay anything that takes a load on its side. Then add support for whatever still hangs in the air." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+<link rel="stylesheet" href="print.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>3D PRINTING</div>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/">&larr; Front Door</a>
+  <a class="back" href="index.html#pages">All pages</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box wb mono">WHICH WAY UP</span><span class="mono">3 of 10</span></div>
+  <h1>Which way up, and supports</h1>
+  <p class="one" id="one">Put the biggest flat face on the plate, keep steep undersides to a minimum, and lay anything that takes a load on its side. Then add support for whatever still hangs in the air.</p>
+  <h2 id="overhangs">What can print over nothing</h2>
+  <figure class="fig wide"><div class="media"><svg class="dg" viewBox="0 0 360 198" role="img" aria-label="Three letters standing on the plate. The arms of the T stick straight out and droop. The arms of the Y slope outward and print fine. The bar of the H is held at both ends and prints as a bridge.">
+<rect x="14" y="144" width="332" height="4" rx="2" class="scale"/>
+<path class="lay0" d="M48 144 V64 H18 V44 H98 V64 H68 V144 z"/>
+<path class="ln-crit" d="M20 68 q8 14 14 2 M78 68 q8 16 16 2"/>
+<path class="lay0" d="M170 144 V104 L138 48 H160 L180 84 L200 48 H222 L190 104 V144 z"/>
+<path class="lay0" d="M262 144 V44 H282 V82 H320 V44 H340 V144 H320 V102 H282 V144 z"/>
+<text class="t-ink" x="58" y="30" font-size="18" text-anchor="middle">T</text><text class="t-ink" x="180" y="30" font-size="18" text-anchor="middle">Y</text><text class="t-ink" x="301" y="30" font-size="18" text-anchor="middle">H</text>
+<text class="t-crit" x="58" y="168" font-size="13" text-anchor="middle">arms droop</text><text class="t-ok" x="180" y="168" font-size="13" text-anchor="middle">slopes out</text><text class="t-ok" x="301" y="168" font-size="13" text-anchor="middle">makes a bridge</text>
+<text class="t-mid" x="58" y="186" font-size="13" text-anchor="middle">support, or flip</text><text class="t-mid" x="180" y="186" font-size="13" text-anchor="middle">no support</text><text class="t-mid" x="301" y="186" font-size="13" text-anchor="middle">often no support</text>
+</svg></div><figcaption>Ask which letter your model looks like. Upside down, a T has no problem at all.</figcaption></figure>
+  <p>Each layer needs something under it. A slope works because every layer rests mostly on the last one. A <b>bridge</b> works because the string is <a href="https://wiki.bambulab.com/en/filament-acc/filament/print-quality/bridging" target="_blank" rel="noopener">held at both ends</a>. A flat arm in mid-air has neither.</p>
+  <figure class="fig wide"><div class="media"><svg class="dg" viewBox="0 0 360 224" role="img" aria-label="A quarter circle of slopes measured up from flat. Below 30 degrees needs support. From 30 to 45 degrees is a gray area. Steeper than 45 degrees prints cleanly.">
+<path class="ln" d="M30 210 H330"/><text class="t-dim" x="334" y="206" font-size="13" text-anchor="end">flat</text>
+<path class="wedge-crit" d="M50 210 L250 210 A200 200 0 0 0 223 110 z"/><path class="wedge-mid" d="M50 210 L223 110 A200 200 0 0 0 191 69 z"/><path class="wedge-ok" d="M50 210 L191 69 A200 200 0 0 0 50 10 z"/>
+<path class="ln-crit" d="M50 210 L232 105"/><path class="ln-off" d="M50 210 L198 62"/><path class="ln" d="M50 210 V10"/>
+<text class="t-dim" x="60" y="34" font-size="13" text-anchor="start">upright</text><text class="t-ok" x="74" y="98" font-size="13" text-anchor="start">prints</text><text class="t-ok" x="74" y="114" font-size="13" text-anchor="start">cleanly</text>
+<text class="t-crit" x="238" y="104" font-size="13" text-anchor="start">30°: Bambu’s</text><text class="t-crit" x="238" y="120" font-size="13" text-anchor="start">line for support</text><text class="t-off" x="204" y="58" font-size="13" text-anchor="start">45°: the old</text><text class="t-off" x="204" y="74" font-size="13" text-anchor="start">safe rule</text>
+<text class="t-crit" x="150" y="196" font-size="13" text-anchor="start">needs support</text>
+</svg></div><figcaption>Angles here are measured up from flat, the way Bambu Studio does it. Some guides measure from upright, which flips the numbers.</figcaption></figure>
+  <p><b>Sources disagree on the limit.</b> Bambu Studio starts adding support below <a href="https://wiki.bambulab.com/en/software/bambu-studio/support" target="_blank" rel="noopener">30° from flat</a> and calls that safe for most materials. Prusa says a printer can cleanly print overhangs <a href="https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135" target="_blank" rel="noopener">between 45 and 60 degrees</a>. If the underside will be seen, aim for 45° or steeper. Thinner layers can lean further: Bambu’s own P2S presets drop the limit to <a href="https://github.com/bambulab/BambuStudio/tree/master/resources/profiles/BBL/process" target="_blank" rel="noopener">15° at 0.08 mm</a>.</p>
+  <h2 id="turn">Turn it before you support it</h2>
+  <figure class="fig wide"><div class="media"><svg class="dg" viewBox="0 0 360 182" role="img" aria-label="A bar printed standing up splits between two layers. The same bar printed lying down has lines running through its whole length and holds twice as much.">
+<text class="t-ink" x="14" y="20" font-size="14" text-anchor="start">Standing up</text><text class="t-ink" x="204" y="20" font-size="14" text-anchor="start">Lying down</text>
+<rect x="56" y="34" width="26" height="9" rx="4" class="lay0"/><rect x="56" y="44" width="26" height="9" rx="4" class="lay1"/><rect x="56" y="54" width="26" height="9" rx="4" class="lay0"/><rect x="56" y="64" width="26" height="9" rx="4" class="lay1"/><rect x="56" y="74" width="26" height="9" rx="4" class="lay0"/><rect x="56" y="84" width="26" height="9" rx="4" class="lay1"/><rect x="56" y="94" width="26" height="9" rx="4" class="lay0"/><rect x="56" y="104" width="26" height="9" rx="4" class="lay1"/><rect x="56" y="114" width="26" height="9" rx="4" class="lay0"/><rect x="20" y="125" width="130" height="4" rx="2" class="scale"/><path class="ln-crit" d="M50 83 l8 4 l8 -6 l8 6 l12 -4"/><text class="t-crit" x="92" y="88" font-size="13" text-anchor="start">splits here</text>
+<rect x="212" y="92" width="122" height="9" rx="4" class="lay0"/><rect x="212" y="102" width="122" height="9" rx="4" class="lay1"/><rect x="212" y="112" width="122" height="9" rx="4" class="lay0"/><rect x="204" y="123" width="140" height="4" rx="2" class="scale"/><text class="t-ok" x="212" y="80" font-size="13" text-anchor="start">lines run through</text>
+<text class="t-mid" x="14" y="150" font-size="13" text-anchor="start">Pulled apart at 31 MPa</text><text class="t-mid" x="204" y="150" font-size="13" text-anchor="start">Pulled apart at 63 MPa</text><text class="t-off" x="14" y="170" font-size="13" text-anchor="start">Tilted 45°: 40 MPa</text>
+</svg></div><figcaption>Same plastic, same printer, half the strength. PLA test bars from <a href="https://www.cnckitchen.com/blog/stop-printing-flat-the-45-secret-for-stronger-parts" target="_blank" rel="noopener">CNC Kitchen</a>. MPa is force per area; more is stronger.</figcaption></figure>
+  <dl class="sets"><div class="set"><dt>A hook or bracket</dt><dd>On its side, so the lines run around the bend.</dd></div><div class="set"><dt>A box</dt><dd>Open side up. The floor is on the plate and nothing hangs.</dd></div><div class="set"><dt>A sign or badge</dt><dd>Face up for crisp letters. Face down if you want the plate’s texture on the front.</dd></div><div class="set"><dt>A figure</dt><dd>Standing on its base. Tilt it back a little if the chin and belly need a lot of support.</dd></div><div class="set"><dt>A ball</dt><dd>Cut it in half, print both flat side down, <a href="finishing.html#glue">then glue</a>.</dd></div><div class="set"><dt>A tall thin thing</dt><dd>Lay it down if you can. If not, add a brim: tall and thin <a href="https://wiki.bambulab.com/en/knowledge-sharing/common-print-quality-problem" target="_blank" rel="noopener">shakes and falls</a>.</dd></div></dl>
+  <p>A slight tilt doesn’t buy much strength. In CNC Kitchen’s tests it took <a href="https://www.cnckitchen.com/blog/stop-printing-flat-the-45-secret-for-stronger-parts" target="_blank" rel="noopener">at least 45°</a> to help, and tilted prints failed when they curled off their supports.</p>
+  <h2 id="support">When you do need support</h2>
+  <figure class="fig wide"><div class="media"><svg class="dg" viewBox="0 0 360 188" role="img" aria-label="Support under an overhang. Thin upright walls carry a nearly solid roof called the interface. A small gap separates the roof from the model.">
+<rect class="lay0" x="60" y="34" width="190" height="34" rx="5"/><rect class="lay0" x="60" y="60" width="40" height="112"/>
+<rect class="iface" x="122" y="76" width="128" height="4" rx="2"/><rect class="iface" x="122" y="82" width="128" height="4" rx="2"/><rect class="iface" x="122" y="88" width="128" height="4" rx="2"/>
+<g class="supc"><rect x="126" y="94" width="5" height="78"/><rect x="146" y="94" width="5" height="78"/><rect x="166" y="94" width="5" height="78"/><rect x="186" y="94" width="5" height="78"/><rect x="206" y="94" width="5" height="78"/><rect x="226" y="94" width="5" height="78"/><rect x="243" y="94" width="5" height="78"/></g>
+<rect x="40" y="172" width="230" height="4" rx="2" class="scale"/>
+<path class="ln" d="M252 72 H268"/><text class="t-ink" x="272" y="70" font-size="13" text-anchor="start">Gap: about</text><text class="t-ink" x="272" y="86" font-size="13" text-anchor="start">one layer</text>
+<path class="ln" d="M252 92 L268 106"/><text class="t-def" x="272" y="112" font-size="13" text-anchor="start">Interface:</text><text class="t-def" x="272" y="128" font-size="13" text-anchor="start">solid roof</text>
+<text class="t-mid" x="272" y="154" font-size="13" text-anchor="start">Base: thin,</text><text class="t-mid" x="272" y="170" font-size="13" text-anchor="start">easy to snap</text><text class="t-num" x="68" y="55" font-size="13" text-anchor="start">your model</text>
+</svg></div><figcaption>Bigger gap: support comes off easily, rougher underside. Smaller gap: smoother, harder to remove.</figcaption></figure>
+  <figure class="fig wide"><div class="media"><svg class="dg" viewBox="0 0 360 196" role="img" aria-label="Left: tree support, branches that grow around the model and touch it at the tips. Right: normal support, straight walls under a wide flat underside.">
+<text class="t-ink" x="14" y="20" font-size="14" text-anchor="start">Tree</text><text class="t-ink" x="200" y="20" font-size="14" text-anchor="start">Normal</text>
+<path class="lay0" d="M20 160 V60 q0 -24 26 -24 h70 v14 h-60 q-12 0 -12 14 V160 z"/>
+<path class="tree" d="M112 160 Q112 120 92 92 Q86 78 80 56 M110 130 Q110 90 106 56 M100 104 Q96 80 94 56"/>
+<rect class="lay0" x="206" y="36" width="140" height="16" rx="3"/><rect class="lay0" x="206" y="36" width="20" height="124"/>
+<g class="supc"><rect x="238" y="60" width="5" height="100"/><rect x="254" y="60" width="5" height="100"/><rect x="270" y="60" width="5" height="100"/><rect x="286" y="60" width="5" height="100"/><rect x="302" y="60" width="5" height="100"/><rect x="318" y="60" width="5" height="100"/><rect x="334" y="60" width="5" height="100"/></g><rect class="iface" x="236" y="55" width="106" height="4" rx="2"/>
+<rect x="12" y="160" width="138" height="4" rx="2" class="scale"/><rect x="198" y="160" width="152" height="4" rx="2" class="scale"/><text class="t-ok" x="14" y="184" font-size="13" text-anchor="start">Figures, odd shapes</text><text class="t-ok" x="200" y="184" font-size="13" text-anchor="start">Wide flat undersides</text>
+</svg></div><figcaption>Bambu Studio’s default is tree. Its Tree Hybrid style puts normal support under big flat areas.</figcaption></figure>
+  <p>To switch it on: the Support tab, then “Enable support”. Leave the type on <b>tree (auto)</b> to start with. Then slice and look. Two switches help most:</p>
+  <ul><li><b>On build plate only</b> stops support from standing on the model itself, where it leaves marks.</li><li><b>Painting</b> lets you <a href="https://wiki.bambulab.com/en/software/bambu-studio/support-painting" target="_blank" rel="noopener">mark by hand</a> where support must go, and where it mustn’t. Use it to keep a face clean.</li></ul>
+  <h2 id="remove">Getting it off</h2>
+  <ol><li>Let the print cool.</li><li>Start with your fingers. Bend the big pieces away from the model, not toward it.</li><li>Use flat pliers for the rest. Grip the support close to the model and twist.</li><li>Hold thin parts, like ears and tails, with your other hand while you pull.</li><li>Wear eye protection for the brittle bits. They fly.</li><li>Smooth what’s left with a blade or <a href="finishing.html#sand">sandpaper</a>.</li></ol>
+  <p>For nylon, and for support plastics that soak up water, Bambu says to do it <a href="https://wiki.bambulab.com/en/software/bambu-studio/support" target="_blank" rel="noopener">within two hours</a>. After that damp makes it harder to get off.</p>
+  <p><b>Stuck fast?</b> Next time raise “Top Z distance”, the gap between support and model. <b>Ugly underside?</b> Lower it a little, or use <a href="https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803" target="_blank" rel="noopener">three or four interface layers</a>. For the cleanest result, use a <a href="https://idvorkin-ai-tools.github.io/filament-field-map/filaments/supports.html">special support filament</a> for the interface only, with the gap set to <a href="https://wiki.bambulab.com/en/software/bambu-studio/support" target="_blank" rel="noopener">zero</a>.</p>
+  <details class="srcs" id="sources"><summary>Sources (8), checked 23 December 2026</summary><ul><li><a href="https://wiki.bambulab.com/en/filament-acc/filament/print-quality/bridging" target="_blank" rel="noopener">Bambu wiki: bridging</a></li><li><a href="https://wiki.bambulab.com/en/software/bambu-studio/support" target="_blank" rel="noopener">Bambu wiki: supports</a></li><li><a href="https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135" target="_blank" rel="noopener">Prusa: modeling with 3D printing in mind</a></li><li><a href="https://github.com/bambulab/BambuStudio/tree/master/resources/profiles/BBL/process" target="_blank" rel="noopener">Bambu Studio’s own preset files on GitHub (the P2S ones)</a></li><li><a href="https://wiki.bambulab.com/en/knowledge-sharing/common-print-quality-problem" target="_blank" rel="noopener">Bambu wiki: common print problems</a></li><li><a href="https://www.cnckitchen.com/blog/stop-printing-flat-the-45-secret-for-stronger-parts" target="_blank" rel="noopener">CNC Kitchen: print orientation and strength</a></li><li><a href="https://wiki.bambulab.com/en/software/bambu-studio/support-painting" target="_blank" rel="noopener">Bambu wiki: painting supports</a></li><li><a href="https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803" target="_blank" rel="noopener">Prusa: bad surface above supports</a></li></ul></details>
+  <p class="nextup">Next: <a href="strong-fast-pretty.html">Strong, fast or pretty</a> · <a href="index.html#picker">What do you want to do?</a></p>
+</main>
+<footer>
+  An independent guide to 3D printing at home on a Bambu Lab P2S. Not affiliated with Bambu Lab, and there are no affiliate links. Facts, settings and links checked 23 December 2026. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>
