@@ -408,6 +408,9 @@ PAGES = [
   </div>
   <p>He printed with exactly the settings above, also 80 mm tall: <b>2 hours 5 minutes, about 31 g</b>. Same settings, different shape, and Larry needs 43 minutes more.</p>
   <div class="photo-gap"><b>Photo to come</b><span>Both raccoons, printed, side by side</span></div>
+  <h2 id="use">What they’re good for</h2>
+  <div class="callout off"><p><b>These prints aren’t food safe.</b> Food and germs stay in the grooves between the layers, out of a sponge’s reach. [[More on food|^basics.html#food]].</p></div>
+  <p><b>Igor’s take:</b> so far it’s mostly toys, and some of it ends up as filament trash. The plastic is not quite the optimal material: often leather’s better, or metal’s better, or wood’s better. What’s great about this is the ease of use. You can set it and forget it. But it’s not quite the ideal application yet.</p>
   <h2 id="scripts">The scripts</h2>
   <p>Claude wrote them for these figures. They’re [[free to look through|recipe]], but they aren’t a finished product: expect to set the numbers for your own figure by hand, and to need about 3 GB of free memory.</p>
   {ul("[[inspect_figure.py|inspect]] draws the shape from every side, and slices through it.",
