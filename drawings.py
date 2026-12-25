@@ -1,5 +1,7 @@
 """Hand-drawn SVGs. Each viewBox is 360 wide so 13px text stays readable on a phone."""
 
+import math
+
 
 def fig(label: str, height: int, body: str, caption: str) -> str:
     svg = f'<svg class="dg" viewBox="0 0 360 {height}" role="img" aria-label="{label}">\n{body}\n</svg>'
@@ -308,4 +310,61 @@ def oil() -> str:
     return fig("Two kinds of metal bars. Smooth rods get a few drops of oil. Threaded lead screws get grease.", 178, b, "Oil and grease both come in the box. Mixing them up is the easy mistake.")
 
 
-DRAW = {f.__name__: f for f in (printer, back, toolhead, route, preview, angle, letters, orient, support, treenormal, cutaway, dome, squish, water, swaps, wastebars, mesh, fit, coldpull, oil)}
+def rack(x: float, cy: float, side: int, n: int = 7) -> str:
+    """Vertical toothed bar. Its teeth point to `side` (-1 left, 1 right) and leave a gap at cy."""
+    p = 40 * math.pi / 12
+    teeth = "".join(f'<path d="M{x} {cy + (k + .5) * p - 4:.1f} l{side * 8} 2 v4 l{-side * 8} 2 z"/>' for k in range(-(n // 2) - 1, n // 2 + 1))
+    top = cy - (n // 2 + 1) * p
+    return f'<rect x="{x if side < 0 else x - 10}" y="{top:.1f}" width="10" height="{(n + 1) * p:.1f}"/>{teeth}'
+
+
+def gear(cx: float, cy: float) -> str:
+    teeth = "".join(f'<path d="M15 -4 l8 2 v4 l-8 2 z" transform="rotate({i * 30})"/>' for i in range(12))
+    return f'<g transform="translate({cx} {cy})"><g id="m-gear" class="lay0">{teeth}<circle r="16.5"/><circle class="hole" r="5"/><circle class="hole" cx="10" r="2.2"/></g></g>'
+
+
+def act(name: str, label: str, svg: str) -> str:
+    """A drawing with a button under it. mechanisms.js shows the button and moves the parts."""
+    return svg.replace("</svg></div>", f'</svg><button class="act" type="button" id="{name}" hidden>{label}</button></div>')
+
+
+def bow() -> str:
+    b = f'''<rect class="box" x="20" y="30" width="16" height="190" rx="3"/>{t(20, 20, "Case wall")}
+<rect class="scale" x="222" y="30" width="4" height="190" rx="2"/>
+<g id="m-slide"><rect class="box-off" x="180" y="56" width="42" height="40" rx="6"/>{t(201, 81, "Slider", "t-off", 13, "middle")}</g>
+<path id="m-bow" class="bow" d="M36 125 Q104 175 180 76"/><circle class="lay0" cx="36" cy="125" r="6"/><circle id="m-ball" class="lay0" cx="180" cy="76" r="6"/>
+<path class="ln-dash" d="M174 125 H236"/>{t(240, 80, "Stays here", "t-ok")}{t(240, 122, "The middle:", "t-off")}{t(240, 138, "hardest push", "t-off")}{t(240, 178, "or here", "t-ok")}
+{t(60, 212, "Curved strip")}'''
+    return act("m-snap", "Slide it", fig("A curved strip of plastic between a fixed wall on the left and a slider on the right. The slider rests at the top or at the bottom. In the middle the strip is squeezed the most.",
+               232, b, "One strip, seen from above. The case has two, one on each side of the slider."))
+
+
+def pen() -> str:
+    b = f'''<rect class="box" x="96" y="60" width="128" height="164" rx="8"/>
+<g id="m-down"><path class="lay1" d="M190 100 V30 H150 V20 H210 V34 H200 V100 z"/><g class="lay1">{rack(190, 140, -1)}</g><path class="lay1" d="M190 180 h10 v36 l-20 20 v36 h-6 v-42 l16 -16 z M140 230 h6 v42 h-6 z M140 230 h40 v5 h-40 z"/></g>
+<g id="m-up"><g class="post">{rack(130, 140, 1)}</g><path class="post" d="M120 180 h10 v28 l33 14 v36 h-6 v-32 l-37 -16 z"/><rect class="mag" x="153" y="256" width="14" height="6"/></g>
+{gear(160, 140)}
+<rect class="mag" x="206" y="66" width="14" height="8"/><g id="m-top"><rect class="mag" x="206" y="38" width="14" height="8"/><rect class="lay1" x="204" y="28" width="18" height="10"/></g>
+<path class="supc" d="M70 296 h82 v12 h16 v-12 h82 v30 h-180 z"/><rect id="m-new" class="newmag" x="153" y="263" width="14" height="8"/>
+{t(244, 34, "Button", "t-off")}{t(236, 56, "These two", "t-crit")}{t(236, 72, "push apart", "t-crit")}{t(236, 144, "Gear", "t-off")}<path class="ln" d="M232 140 H184"/>
+{t(8, 144, "backs away", "t-def")}{t(8, 128, "Holder:", "t-def")}{t(236, 262, "Tube: presses", "t-off")}{t(236, 278, "it in", "t-off")}{t(8, 270, "New magnet", "t-ok")}{t(8, 316, "Your print", "t-dim")}'''
+    return act("m-press", "Press and hold", fig("A pen cut open. The button pushes a toothed bar down. A gear in the middle turns and lifts a second toothed bar. A tube on the first bar presses a small magnet into a hole, while the holding magnet on the second bar moves up and away.",
+               332, b, "A simple sketch of Bart Visser’s pen, not to scale."))
+
+
+def clip() -> str:
+    b = f'''<path class="lay0" d="M20 40 h40 q0 0 8 0 l120 8 v-10 l34 14 v10 h-126 q-30 2 -36 22 v44 h-40 z"/>
+<path class="box" d="M214 20 h40 v18 h-40 z M214 74 h40 v52 h-40 z"/>
+<circle class="crit-ring" cx="70" cy="72" r="13" fill="none"/><path class="ln-crit" d="M80 84 L100 108"/>{t(104, 112, "Round this", "t-crit")}{t(104, 128, "corner", "t-crit")}
+{t(76, 32, "Thicker at the root", "t-off")}{t(262, 48, "Slope: slides", "t-ok")}{t(262, 64, "in by itself", "t-ok")}{t(262, 100, "The other part")}'''
+    return fig("A clip from the side. A springy arm, thicker at its root, ends in a hook with a sloped front that catches behind the edge of another part. The inside corner at the root is ringed.", 138, b, "The arm bends down as the hook goes through, then springs back up.")
+
+
+def hinge() -> str:
+    b = f'''<circle class="lay1" cx="90" cy="70" r="46"/><circle class="hole" cx="90" cy="70" r="28"/><circle class="lay0" cx="90" cy="70" r="21"/><rect class="lay1" x="122" y="96" width="76" height="20"/>{plate(20, 210, 116)}
+<path class="ln-off" d="M90 45.5 L150 24"/>{t(154, 24, "The gap: 0.2 to 0.3 mm", "t-off")}<path class="ln" d="M104 62 L160 54"/>{t(164, 58, "Pin, lying flat")}
+{t(214, 122, "Build plate", "t-dim")}'''
+    return fig("A hinge seen from the end. A round pin sits inside a ring with an even gap all the way around. Both lie flat on the build plate.", 134, b, "The pin and the ring print together, already assembled. The gap is drawn larger than it is.")
+
+
+DRAW = {f.__name__: f for f in (printer, back, toolhead, route, preview, angle, letters, orient, support, treenormal, cutaway, dome, squish, water, swaps, wastebars, mesh, fit, coldpull, oil, bow, pen, clip, hinge)}

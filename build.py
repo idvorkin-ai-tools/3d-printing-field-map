@@ -41,7 +41,7 @@ def sources(body: str) -> str:
     return f'<details class="srcs" id="sources"><summary>Sources ({len(keys)}), checked {CHECKED}</summary><ul>{items}</ul></details>'
 
 
-def page(path: str, title: str, desc: str, eyebrow: str, right: str, body: str) -> None:
+def page(path: str, title: str, desc: str, eyebrow: str, right: str, body: str, js: str = "") -> None:
     home = path == "index.html"
     full = "3D Printing, Explained" if home else f"{title} · 3D Printing, Explained"
     back = "" if home else '\n  <a class="back" href="index.html#pages">All pages</a>'
@@ -71,7 +71,7 @@ def page(path: str, title: str, desc: str, eyebrow: str, right: str, body: str) 
   An independent guide to 3D printing at home on a Bambu Lab P2S. Not affiliated with Bambu Lab, and there are no affiliate links. Facts, settings and links checked {CHECKED}. Part of <a href="{HUB}/">the field maps</a>.
 </footer>
 <script src="nav.js" defer></script>
-{'<script src="picker.js" defer></script>' + chr(10) if home else ''}<script src="{HUB}/assets/annotate.js" defer></script>
+{'<script src="picker.js" defer></script>' + chr(10) if home else ''}{f'<script src="{js}" defer></script>' + chr(10) if js else ''}<script src="{HUB}/assets/annotate.js" defer></script>
 <script src="{HUB}/assets/analytics.js" defer></script>
 </body>
 </html>
@@ -127,7 +127,10 @@ def main() -> None:
 {body}
   {sources(body)}
   <p class="nextup">Next: [[{nxt["title"]}|@{nxt["slug"]}]] · [[What do you want to do?|@index#picker]]</p>'''
-        page(f'{p["slug"]}.html', p["title"], p["one"], p["eye"], f"{i + 1} of {len(PAGES)}", whole)
+        page(f'{p["slug"]}.html', p["title"], p["one"], p["eye"], f"{i + 1} of {len(PAGES)}", whole, p.get("js", ""))
+        if "checked" in p:
+            f = ROOT / f'{p["slug"]}.html'
+            f.write_text(f.read_text().replace(CHECKED, p["checked"]))
     home()
     nav()
     print(f"wrote {len(PAGES) + 1} pages")

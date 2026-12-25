@@ -8,6 +8,19 @@ S = f"{W}/software/bambu-studio"
 AMS_IS = "the box that holds up to four spools and feeds them to the printer"
 
 SRC = {
+    "pen": ("https://www.youtube.com/watch?v=1NO3-2myDNs", "Bart Visser on YouTube: a tool to put magnets in 3D prints"),
+    "pengear": ("https://www.youtube.com/watch?v=1NO3-2myDNs&t=88s", "Bart Visser: the gear and the two arms, at 1:28"),
+    "penspring": ("https://www.youtube.com/watch?v=1NO3-2myDNs&t=118s", "Bart Visser: magnets as a spring, at 1:58"),
+    "penscrew": ("https://www.youtube.com/watch?v=1NO3-2myDNs&t=237s", "Bart Visser: screws too tight, at 3:57"),
+    "penpole": ("https://www.youtube.com/watch?v=1NO3-2myDNs&t=276s", "Bart Visser: which way round a magnet goes, at 4:36"),
+    "pengauge": ("https://www.youtube.com/watch?v=1NO3-2myDNs&t=354s", "Bart Visser: the gauge and the test buttons, at 5:54"),
+    "pen2": ("https://www.youtube.com/watch?v=T5tEz0k8qsc", "Bart Visser on YouTube: the magnet pen, version 2"),
+    "flex": ("https://s3files.core77.com/images/c77_webinar_series/Akaki-Kuumeri-3D-printed-flexures.pdf", "Akaki Kuumeri: 3D printed flexures (PDF)"),
+    "gears": ("https://howtomechatronics.com/how-it-works/how-to-3d-print-gears-the-ultimate-guide/", "How To Mechatronics: how to 3D print gears"),
+    "snapfit": ("https://formlabs.com/blog/designing-3d-printed-snap-fit-enclosures/", "Formlabs: designing snap-fit joints"),
+    "hinge": ("https://www.snapmaker.com/blog/3d-printed-hinges/", "Snapmaker: 3D printed hinges"),
+    "living": ("https://jlc3dp.com/blog/3d-printed-living-hinge-design", "JLC3DP: hinges that are one thin fold"),
+    "cpsc": ("https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Magnets", "US Consumer Product Safety Commission: magnets"),
     "mw-trophy": ("https://makerworld.com/en/models/1778879-kick-ass-trophy", "MakerWorld: Kick-Ass Trophy, by 3DPrintNovesia"),
     "mw-vanish": ("https://makerworld.com/es/models/1379450-magic-trick-the-vanishing-box", "MakerWorld: Magic Trick, The Vanishing Box"),
     "mw-bells": ("https://makerworld.com/models/3149171", "MakerWorld: Kettlebells, Mini Gym Edition"),
@@ -358,6 +371,48 @@ PAGES = [
   <p>STEP doesn’t print better. Bambu Studio [[turns it into triangles too|stepfile]]. A 3MF may carry somebody else’s settings for another printer, so check the preset before you slice.</p>''',
     },
     {
+        "slug": "mechanisms", "title": "Mechanisms: parts that move", "eye": "MECHANISMS", "js": "mechanisms.js", "checked": "25 December 2026",
+        "card": "Springs, magnets, gears, clips and hinges, with two drawings you can work.",
+        "one": "Five small ideas make most printed things move. Print one alone, get it right, and then build around it.",
+        "body": f'''  {sets(("Snap to one of two ends", "[[A bent spring|@mechanisms#spring]]."),
+        ("Come back when you let go", "[[Two magnets that push apart|@mechanisms#magnets]]."),
+        ("Move two parts at once", "[[A gear between two toothed bars|@mechanisms#gears]]."),
+        ("Click shut", "[[A clip|@mechanisms#clip]]."),
+        ("Fold open", "[[A hinge|@mechanisms#hinge]]."))}
+  <h2 id="spring">A spring that snaps to both ends</h2>
+  <<bow>>
+  <p>This is what holds [[our card case|@on-the-bench#case]] open or shut. The curved strip is squeezed the most in the middle, so it always pushes the slider on to one end.</p>
+  {ul("<b>A size to start from:</b> a strip [[0.75 mm thick and 40 mm long|flex]], at least 10 mm wide, whose end moves 5 mm. The one in our case bends more gently, so it could be thicker: 1.4 mm thick and 10 mm wide.",
+      "<b>Print it on its edge,</b> so the lines of plastic run along the strip and not across it.",
+      "<b>Don’t leave it bent hard.</b> After a day it [[won’t spring all the way back|flex]]. Give it a stop, so it can’t bend too far.",
+      "<b>Print spares</b> in two thicknesses. They take minutes, and one will feel right.")}
+  <h2 id="magnets">Magnets as a spring</h2>
+  <p>Turn two magnets so they push each other away, and you have a spring that never touches anything. Bart Visser used that [[for the button of a pen|penspring]] that sets small magnets into prints. The drawing in the next part shows it working.</p>
+  {ul("<b>Measure the push first.</b> They printed [[a small gauge and a test button|pengauge]] before the real pen.",
+      "<b>Mark which way round.</b> A magnet put in backwards pulls where it should push. A [[stick with a plus and a minus end|penpole]] tells you before the glue does.",
+      "<b>Keep loose magnets away from children.</b> Swallowing two or more can cause [[serious, sometimes fatal injuries|cpsc]].")}
+  <h2 id="gears">A gear between two bars</h2>
+  <<pen>>
+  <p>One push, two movements. The button moves one toothed bar down, the gear turns, and the other bar goes up. In [[the magnet pen|pengear]] the tube presses the new magnet into its hole while the magnet that held it backs away. So it lets go.</p>
+  {ul("<b>Teeth must be the same size</b> on every part that meshes. Gear programs call that the module.",
+      "<b>Lines come out a little fat,</b> so gears bind. The author of [[a long gear test|gears]] shrank theirs by 0.15 mm in the slicer. Test a pair to find your number.",
+      "<b>Start with straight teeth.</b> V-shaped ones ran quieter in [[the same test|gears]], but they’re harder to put together.",
+      "<b>Stuck? Loosen the screws first.</b> A [[quarter turn too much|penscrew]] was enough to jam the pen.")}
+  <p>Want to print the pen? There’s [[a newer version|pen2]], and its maker sells the files.</p>
+  <h2 id="clip">A clip that clicks</h2>
+  <<clip>>
+  {ul("<b>Print the arm lying down.</b> Printed standing up, it can stretch only [[about half as far|snapfit]] before it breaks.",
+      "<b>Make it thicker at the root</b> and [[thinner toward the hook|snapfit]]. Round the inside corner, because that’s where it cracks.",
+      "<b>Slope the front of the hook,</b> so it slides in. Slope the back too if you want to open it again.",
+      "<b>Let something stiff go in first.</b> [[Our card case|@on-the-bench#case]] taught us that one.")}
+  <h2 id="hinge">A hinge</h2>
+  <<hinge>>
+  {ul("<b>Leave [[0.2 to 0.3 mm|hinge]]</b> between the pin and the part around it. Less, and they melt together.",
+      "<b>Lay the pin flat</b> on the plate. A standing pin snaps between two layers.",
+      "<b>Stuck only at the bottom?</b> The first layers [[bulged into the gap|hinge]]. [[Fix the bulge|@first-layer#foot]], or slope the bottom edge.",
+      "<b>For a few folds,</b> a thin strip will do. Make the lines [[run across the fold|living]], from one side to the other, and try a sample first.")}''',
+    },
+    {
         "slug": "real-life", "title": "In real life: two raccoons", "eye": "IN REAL LIFE",
         "card": "Two real figures, from a drawing to the plate. Every step, with pictures, costs and the scripts.",
         "one": "Each drawing became a printable figure for about 30 cents plus plastic. The AI did most of the work, and the part that matters is fixing the shape before you print.",
@@ -505,12 +560,12 @@ PAGES = [
   <p>The nozzle typically runs at [[190 to 260 °C|niosh]], and the plate can be hot enough to burn too. Keep hands out while it moves. Let things cool before you touch them, or wear gloves.</p>''',
     },
     {
-        "slug": "on-the-bench", "title": "On the bench: lessons and wishes", "eye": "ON THE BENCH",
+        "slug": "on-the-bench", "title": "On the bench: lessons and wishes", "eye": "ON THE BENCH", "checked": "25 December 2026",
         "card": "What a card case with moving parts taught us, and what Igor wants to print next.",
         "one": "Print the small piece that decides the fit first. Then print the big part.",
         "body": f'''  <h2 id="case">A card case with moving parts</h2>
   <figure class="shot"><img src="img/card-case.webp" width="780" height="710" loading="lazy" alt="Drawing of a blue card case: a red button that pulls up, and a pink one that pushes down"><figcaption>Two ways to open it. The deck rises when you slide the button.</figcaption></figure>
-  <p>It holds a bare deck of cards and lifts it with a thumb button. It’s plain PLA, printed without supports, and the springs are printed too. Igor uses the second one. This is what the tries taught us:</p>
+  <p>It holds a bare deck of cards and lifts it with a thumb button. It’s plain PLA, printed without supports, and the [[springs|@mechanisms#spring]] are printed too. Igor uses the second one. This is what the tries taught us:</p>
   {ol("<b>Print a ring first.</b> A thin slice of the case, just big enough for the deck to slide through, settles the fit before a two-hour print does. [[Gaps that work|@finishing#fit]].",
       "<b>Snug isn’t better.</b> The back cover wobbled, so its edges got tighter. Then it was hard to slide on, and it tore.",
       "<b>Let something stiff go in first.</b> A thin, springy strip can’t find a groove by itself. A stiff corner with a slope can.",
@@ -578,6 +633,7 @@ PICKS = [
     ("strong", "Make it stronger", "strong-fast-pretty", "Strong, fast or pretty", "Add walls, not infill. And print it lying down."),
     ("turn", "Decide which way up", "which-way-up", "Which way up, and supports", "Biggest flat face down. Then see what still hangs in the air."),
     ("color", "Use several colors", "several-colors", "Several colors, and the waste", "Count the swaps, not the colors."),
+    ("move", "Make something that moves", "mechanisms", "Mechanisms: parts that move", "Springs, magnets, gears, clips and hinges. Print the moving bit alone first."),
     ("part", "Make a part that fits", "finishing", "Gluing, sanding, painting, fitting", "Leave about 0.2 mm on each side, and test a thin slice first."),
     ("safe", "Look after it, safely", "care", "Care and safety", "Oil the rods, clear clogs, open a window, stay home while it prints."),
     ("know", "Learn what the parts are", "the-printer", "The P2S, part by part", "Three drawings and a word list, from AMS to warping."),

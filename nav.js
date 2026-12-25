@@ -6,7 +6,7 @@
 (function () {
   // Fill from the index cards: [group label, [[path from site root, option label], ...]].
   // The first group is the home page. Example from the TAS map:
-  var PAGES = [["Start here", [["index.html", "Home · what do you want to do?"]]], ["The pages", [["the-printer.html", "The P2S, part by part"], ["file-to-print.html", "From a file to a finished print"], ["which-way-up.html", "Which way up, and supports"], ["strong-fast-pretty.html", "Strong, fast or pretty"], ["first-layer.html", "First layer: sticking and letting go"], ["when-it-goes-wrong.html", "When it goes wrong"], ["several-colors.html", "Several colors, and the waste"], ["make-a-model.html", "Making your own model"], ["real-life.html", "In real life: two raccoons"], ["finishing.html", "Gluing, sanding, painting, fitting"], ["care.html", "Care and safety"], ["on-the-bench.html", "On the bench: lessons and wishes"]]]];
+  var PAGES = [["Start here", [["index.html", "Home · what do you want to do?"]]], ["The pages", [["the-printer.html", "The P2S, part by part"], ["file-to-print.html", "From a file to a finished print"], ["which-way-up.html", "Which way up, and supports"], ["strong-fast-pretty.html", "Strong, fast or pretty"], ["first-layer.html", "First layer: sticking and letting go"], ["when-it-goes-wrong.html", "When it goes wrong"], ["several-colors.html", "Several colors, and the waste"], ["make-a-model.html", "Making your own model"], ["mechanisms.html", "Mechanisms: parts that move"], ["real-life.html", "In real life: two raccoons"], ["finishing.html", "Gluing, sanding, painting, fitting"], ["care.html", "Care and safety"], ["on-the-bench.html", "On the bench: lessons and wishes"]]]];
 
   var root = new URL('.', document.currentScript.src);
   function init() {

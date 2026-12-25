@@ -149,3 +149,9 @@ svg.mini{display:block;width:100%;height:auto}
 .shot img{display:block;width:100%;height:auto;border-radius:12px}
 .shot figcaption{margin-top:6px;font-size:14px;color:var(--ink-mid)}
 .photo-gap{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:170px;margin:14px 0 18px;padding:16px;border:2px dashed var(--line);border-radius:14px;color:var(--ink-dim);text-align:center}
+
+/* mechanisms */
+.act{display:block;margin:10px auto 2px;font:600 16px "IBM Plex Sans",system-ui,sans-serif;color:#14171d;background:var(--off-bright);border:0;border-radius:12px;min-height:48px;padding:10px 22px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.act[hidden]{display:none}.act:active{filter:brightness(.88)}
+svg.dg .bow{fill:none;stroke:#ffb86b;stroke-width:8;stroke-linecap:round}
+.post{fill:#4bb9c9}.mag{fill:#e5484d}.newmag{fill:#5bd68a}
