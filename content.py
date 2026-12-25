@@ -8,6 +8,9 @@ S = f"{W}/software/bambu-studio"
 AMS_IS = "the box that holds up to four spools and feeds them to the printer"
 
 SRC = {
+    "mw-trophy": ("https://makerworld.com/en/models/1778879-kick-ass-trophy", "MakerWorld: Kick-Ass Trophy, by 3DPrintNovesia"),
+    "mw-vanish": ("https://makerworld.com/es/models/1379450-magic-trick-the-vanishing-box", "MakerWorld: Magic Trick, The Vanishing Box"),
+    "mw-bells": ("https://makerworld.com/models/3149171", "MakerWorld: Kettlebells, Mini Gym Edition"),
     "recipe": ("https://github.com/idvorkin-ai-tools/3d-printing-field-map/tree/main/recipe", "This site’s repo: the figure scripts"),
     "script": ("https://github.com/idvorkin-ai-tools/3d-printing-field-map/blob/main/recipe/make_solid.py", "This site’s repo: make_solid.py"),
     "larrytoml": ("https://github.com/idvorkin-ai-tools/3d-printing-field-map/blob/main/recipe/examples/larry-claw.toml", "This site’s repo: Larry’s settings"),
@@ -500,6 +503,35 @@ PAGES = [
       "Smell burning, or see a damaged cable? Switch it off at the wall and don’t use it again until you know why.")}
   <h2 id="burns">Burns and pinches</h2>
   <p>The nozzle typically runs at [[190 to 260 °C|niosh]], and the plate can be hot enough to burn too. Keep hands out while it moves. Let things cool before you touch them, or wear gloves.</p>''',
+    },
+    {
+        "slug": "on-the-bench", "title": "On the bench: lessons and wishes", "eye": "ON THE BENCH",
+        "card": "What a card case with moving parts taught us, and what Igor wants to print next.",
+        "one": "Print the small piece that decides the fit first. Then print the big part.",
+        "body": f'''  <h2 id="case">A card case with moving parts</h2>
+  <figure class="shot"><img src="img/card-case.webp" width="780" height="710" loading="lazy" alt="Drawing of a blue card case: a red button that pulls up, and a pink one that pushes down"><figcaption>Two ways to open it. The deck rises when you slide the button.</figcaption></figure>
+  <p>It holds a bare deck of cards and lifts it with a thumb button. It’s plain PLA, printed without supports, and the springs are printed too. Igor uses the second one. This is what the tries taught us:</p>
+  {ol("<b>Print a ring first.</b> A thin slice of the case, just big enough for the deck to slide through, settles the fit before a two-hour print does. [[Gaps that work|@finishing#fit]].",
+      "<b>Snug isn’t better.</b> The back cover wobbled, so its edges got tighter. Then it was hard to slide on, and it tore.",
+      "<b>Let something stiff go in first.</b> A thin, springy strip can’t find a groove by itself. A stiff corner with a slope can.",
+      "<b>Number every part.</b> Add an arrow for the direction, and mark which parts belong together. Old and new parts look alike on the table.",
+      "<b>Draw a looser spare</b> of any part that has to click. If the first is too tight, the next try is ready.",
+      "<b>Check the settings after opening the file.</b> Bambu Studio replaced some of the ones saved in ours, so the test wasn’t printed the way we thought.")}
+  <figure class="shot"><img src="img/cover-edge.webp" width="1160" height="830" loading="lazy" alt="Two back covers side by side. On 5B a thin strip goes into the groove first, on 5C a stiff, sloped corner"><figcaption>The cover that tore, and its replacement. 5C isn’t printed yet, so the picture is a plan, not a result.</figcaption></figure>
+  <h2 id="wishes">Want to print</h2>
+  <p>A list, not a queue: we haven’t printed any of these yet. Times and weights are what the Bambu app says for Igor’s printer.</p>
+  {sets(("Tiny Perry Platypus keychain", "29 minutes, 5 g. By Flexi JIMGA."),
+        ("10 star fidget", "1.6 hours, 85 g. By BigDeX."),
+        ("Spiral twist fidget, a cone", "1.8 hours, 34 g. By Nerdherderz."),
+        ("[[Kick-Ass Trophy|mw-trophy]]", "2.2 hours, 54 g. By 3DPrintNovesia. It could say “Did It Anyways”."),
+        ("Rootwoven Puppy", "5.7 hours, 101 g. By DElex3D."),
+        ("Balloon Dog Poop Sculpture", "7.2 hours, 116 g. By Sculturissimo3D. It deserves a name plate for the artist."),
+        ("[[A box that makes a card vanish|mw-vanish]]", "A magic prop. One version takes normal playing cards."),
+        ("[[Tiny kettlebells|mw-bells]]", "Seven weights, for the desk."))}
+  <h2 id="plastic">Which plastic for these?</h2>
+  {ul("<b>Keychains, trophies and toys:</b> [[plain PLA|^basics.html]] is the easy start.",
+      "<b>A balloon dog:</b> silk PLA, because it shines like a balloon.",
+      "<b>Springs and clips:</b> plain PLA worked in the card case. It hasn’t been in use for long, so we don’t know yet how it ages.")}''',
     },
 ]
 
